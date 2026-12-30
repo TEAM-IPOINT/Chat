@@ -36,7 +36,7 @@ import {
     Eye,
     Plus,
     ArrowUpRight,
-} from '@lucide/vue';
+} from 'lucide-vue-next';
 
 const sidebarCollapsed = ref(false);
 const mobileSidebarOpen = ref(false);
