@@ -35,7 +35,8 @@ Route::middleware('guest')->group(function () {
 */
 
 Route::middleware('auth')->group(function () {
-
+Route::get('/admin/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])
+    ->name('admin.orders.index');
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');

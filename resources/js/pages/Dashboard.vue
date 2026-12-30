@@ -36,7 +36,7 @@ import {
     Eye,
     Plus,
     ArrowUpRight,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
 
 const sidebarCollapsed = ref(false);
 const mobileSidebarOpen = ref(false);
@@ -366,14 +366,23 @@ const toggleMenu = (title) => {
     }
 };
 
+
+
 const selectMenu = (item) => {
     activeMenu.value = item;
+    mobileSidebarOpen.value = false;
+
+    if (item === 'All Orders') {
+        router.visit('/admin/orders');
+        return;
+    }
+
     notice.value = item === 'Executive Overview'
         ? ''
         : `${item} selected. Its management interface will be connected in the next development phase.`;
-
-    mobileSidebarOpen.value = false;
 };
+
+
 
 const quickAction = (action) => {
     notice.value = `${action} selected. The corresponding administrative workflow will be implemented next.`;
