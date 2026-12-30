@@ -1,5 +1,7 @@
 import { createInertiaApp } from '@inertiajs/vue3';
-import { createApp, h } from 'vue';
+import { createApp, createSSRApp, h } from 'vue';
+
+const isServer = typeof window === 'undefined';
 
 createInertiaApp({
     resolve: (name) => {
@@ -11,11 +13,16 @@ createInertiaApp({
     },
 
     setup({ el, App, props, plugin }) {
-        createApp({
+        const vueApp = (isServer ? createSSRApp : createApp)({
             render: () => h(App, props),
-        })
-            .use(plugin)
-            .mount(el);
+        }).use(plugin);
+
+        // Only mount Vue inside the browser.
+        if (!isServer && el) {
+            vueApp.mount(el);
+        }
+
+        return vueApp;
     },
 
     progress: {
