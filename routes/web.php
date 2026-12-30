@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Vendor\VendorDocumentController;
+use App\Http\Controllers\Vendor\VendorRegistrationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -44,4 +46,19 @@ Route::get('/admin/orders', [\App\Http\Controllers\Admin\OrderController::class,
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
+    Route::prefix('vendor')
+        ->name('vendor.')
+        ->group(function () {
+            Route::get('/registration', [VendorRegistrationController::class, 'create'])
+                ->name('registration.create');
+
+            Route::post('/registration', [VendorRegistrationController::class, 'store'])
+                ->name('registration.store');
+        });
+
+    Route::post('/vendor/documents', [VendorDocumentController::class, 'store'])
+        ->name('vendor.documents.store');
+
+    Route::delete('/vendor/documents/{vendorDocument}', [VendorDocumentController::class, 'destroy'])
+        ->name('vendor.documents.destroy');
 });

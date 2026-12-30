@@ -370,16 +370,16 @@ const toggleMenu = (title) => {
 
 const selectMenu = (item) => {
     activeMenu.value = item;
+    notice.value = '';
+
     mobileSidebarOpen.value = false;
+    showNotifications.value = false;
+    showProfile.value = false;
 
     if (item === 'All Orders') {
         router.visit('/admin/orders');
         return;
     }
-
-    notice.value = item === 'Executive Overview'
-        ? ''
-        : `${item} selected. Its management interface will be connected in the next development phase.`;
 };
 
 
@@ -703,6 +703,8 @@ const activities = [
 
             <!-- DASHBOARD CONTENT -->
             <main class="space-y-4 p-4 sm:p-5">
+            
+            <template v-if="activeMenu === 'Executive Overview'">
 
                 <!-- Welcome and date -->
                 <section class="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
@@ -1130,7 +1132,642 @@ const activities = [
                 <footer class="pb-4 pt-2 text-center text-[10px] text-slate-400">
                     PAYONDELIVERY Administration Platform · All rights reserved.
                 </footer>
+            </template>
+            <template v-else-if="activeMenu === 'Sales & Revenue Summary'">
+    <section class="space-y-6">
 
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="text-2xl font-black text-slate-800">
+                    Sales & Revenue Summary
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Monitor marketplace sales, revenue generation and transaction activity.
+                </p>
+            </div>
+
+            <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                DEMO DATA
+            </span>
+        </div>
+
+        <!-- Revenue KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Total Sales</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦8,450,000</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">+12.8% from last month</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Platform Revenue</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦845,000</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">+8.5% from last month</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Vendor Earnings</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦7,605,000</h3>
+                <p class="mt-2 text-xs text-slate-500">After platform commission</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Average Order Value</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦16,900</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">+5.2% from last month</p>
+            </div>
+
+        </div>
+
+        <!-- Revenue Breakdown -->
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Revenue Breakdown</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative distribution of marketplace revenue.</p>
+
+                <div class="mt-6 space-y-5">
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Vendor Sales</span>
+                            <strong class="text-slate-800">₦7,605,000</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[90%] rounded-full bg-blue-600"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Platform Commission</span>
+                            <strong class="text-slate-800">₦845,000</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[10%] rounded-full bg-indigo-500"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Sales Performance</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative monthly sales indicators.</p>
+
+                <div class="mt-6 grid grid-cols-2 gap-4">
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs font-medium text-slate-500">Completed Orders</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">425</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs font-medium text-slate-500">Pending Payments</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">38</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs font-medium text-slate-500">Refunded Orders</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">12</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs font-medium text-slate-500">Total Transactions</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">500</h4>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Sales Management</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Key areas for monitoring marketplace sales and revenue.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Transaction Monitoring</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review payments and transaction records.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Commission Tracking</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor platform commissions from vendor sales.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Revenue Reports</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review sales and revenue reporting.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</template>
+<template v-else-if="activeMenu === 'Order Performance'">
+    <section class="space-y-6">
+
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="text-2xl font-black text-slate-800">Order Performance</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Monitor order volume, fulfilment, cancellations and customer activity.
+                </p>
+            </div>
+            <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                DEMO DATA
+            </span>
+        </div>
+
+        <!-- Order KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Total Orders</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">500</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">+14.5% from last month</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Completed Orders</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">425</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">85% completion rate</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Pending Orders</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">38</h3>
+                <p class="mt-2 text-xs text-slate-500">Awaiting processing or fulfilment</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Cancelled Orders</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">25</h3>
+                <p class="mt-2 text-xs font-semibold text-red-600">5% cancellation rate</p>
+            </div>
+
+        </div>
+
+        <!-- Order Status -->
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Order Status Overview</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative distribution of orders.</p>
+
+                <div class="mt-6 space-y-5">
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Completed</span>
+                            <strong class="text-slate-800">425 (85%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[85%] rounded-full bg-green-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Pending</span>
+                            <strong class="text-slate-800">38 (7.6%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[7.6%] rounded-full bg-amber-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Cancelled</span>
+                            <strong class="text-slate-800">25 (5%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[5%] rounded-full bg-red-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Processing / Other</span>
+                            <strong class="text-slate-800">12 (2.4%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[2.4%] rounded-full bg-blue-500"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Order Fulfilment Indicators</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative operational performance.</p>
+
+                <div class="mt-6 grid grid-cols-2 gap-4">
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Average Processing Time</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">2.4 hrs</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Average Fulfilment Time</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">28 hrs</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Successful Fulfilment</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">85%</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Customer Disputes</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">8</h4>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Order Management Areas -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Order Management Areas</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Key activities for monitoring and improving order operations.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Order Processing</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor new orders and processing stages.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Order Fulfilment</h4>
+                    <p class="mt-2 text-sm text-slate-500">Track vendor preparation and order completion.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Returns & Cancellations</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review cancelled orders, returns and refunds.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Order Disputes</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor customer complaints and disputed orders.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Order Trends</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review order volume and performance patterns.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Customer Activity</h4>
+                    <p class="mt-2 text-sm text-slate-500">Understand customer ordering behaviour.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</template>
+<template v-else-if="activeMenu === 'Delivery Performance'">
+    <section class="space-y-6">
+
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="text-2xl font-black text-slate-800">Delivery Performance</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Monitor delivery operations, delivery agents and fulfilment efficiency.
+                </p>
+            </div>
+            <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                DEMO DATA
+            </span>
+        </div>
+
+        <!-- Delivery KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Total Deliveries</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">425</h3>
+                <p class="mt-2 text-xs text-slate-500">Recorded delivery assignments</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Successful Deliveries</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">391</h3>
+                <p class="mt-2 text-xs font-semibold text-green-600">92% success rate</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Active Deliveries</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">22</h3>
+                <p class="mt-2 text-xs text-slate-500">Currently in progress</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Failed Deliveries</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">12</h3>
+                <p class="mt-2 text-xs font-semibold text-red-600">2.8% failure rate</p>
+            </div>
+
+        </div>
+
+        <!-- Delivery Operations -->
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Delivery Status</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative delivery distribution.</p>
+
+                <div class="mt-6 space-y-5">
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Delivered</span>
+                            <strong class="text-slate-800">391 (92%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[92%] rounded-full bg-green-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">In Progress</span>
+                            <strong class="text-slate-800">22 (5.2%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[5.2%] rounded-full bg-blue-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Failed</span>
+                            <strong class="text-slate-800">12 (2.8%)</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[2.8%] rounded-full bg-red-500"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Delivery Efficiency</h3>
+                <p class="mt-1 text-sm text-slate-500">Illustrative operational indicators.</p>
+
+                <div class="mt-6 grid grid-cols-2 gap-4">
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Average Delivery Time</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">4.5 hrs</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">On-Time Delivery</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">88%</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Active Delivery Agents</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">18</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Delivery Complaints</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">6</h4>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Delivery Management Areas -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Delivery Management Areas</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Operational areas for managing professional delivery services.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Delivery Assignments</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor delivery jobs assigned to agents.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Agent Performance</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review agent productivity and delivery records.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Delivery Tracking</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor active deliveries and progress.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Delivery Charges</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor delivery fees and related charges.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Failed Deliveries</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review unsuccessful deliveries and reasons.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Delivery Complaints</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor delivery-related customer complaints.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</template>
+<template v-else-if="activeMenu === 'Financial Summary'">
+    <section class="space-y-6">
+
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="text-2xl font-black text-slate-800">Financial Summary</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Monitor platform income, vendor settlements, delivery payments and financial obligations.
+                </p>
+            </div>
+            <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                DEMO DATA
+            </span>
+        </div>
+
+        <!-- Financial KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Total Platform Income</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦845,000</h3>
+                <p class="mt-2 text-xs text-green-600">Illustrative commission income</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Vendor Payables</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦1,250,000</h3>
+                <p class="mt-2 text-xs text-slate-500">Awaiting vendor settlement</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Delivery Agent Payables</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦185,000</h3>
+                <p class="mt-2 text-xs text-slate-500">Illustrative delivery earnings</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-sm text-slate-500">Pending Refunds</p>
+                <h3 class="mt-3 text-2xl font-black text-slate-800">₦75,000</h3>
+                <p class="mt-2 text-xs text-slate-500">Awaiting refund processing</p>
+            </div>
+
+        </div>
+
+        <!-- Financial Breakdown -->
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Income & Obligations</h3>
+                <p class="mt-1 text-sm text-slate-500">
+                    Illustrative overview of platform financial positions.
+                </p>
+
+                <div class="mt-6 space-y-5">
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Platform Commission</span>
+                            <strong class="text-slate-800">₦845,000</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[100%] rounded-full bg-blue-600"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Vendor Payables</span>
+                            <strong class="text-slate-800">₦1,250,000</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[75%] rounded-full bg-amber-500"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex justify-between text-sm">
+                            <span class="font-medium text-slate-600">Delivery Agent Payables</span>
+                            <strong class="text-slate-800">₦185,000</strong>
+                        </div>
+                        <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full w-[35%] rounded-full bg-indigo-500"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800">Payment Overview</h3>
+                <p class="mt-1 text-sm text-slate-500">
+                    Illustrative payment and settlement indicators.
+                </p>
+
+                <div class="mt-6 grid grid-cols-2 gap-4">
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Successful Payments</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">465</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Failed Payments</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">15</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Completed Settlements</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">320</h4>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <p class="text-xs text-slate-500">Pending Settlements</p>
+                        <h4 class="mt-2 text-2xl font-black text-slate-800">45</h4>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Financial Management Areas -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Financial Management Areas</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Key financial control and reporting functions.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Payment Monitoring</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review payment transactions and payment status.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Vendor Settlements</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor and reconcile vendor payouts.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Delivery Payments</h4>
+                    <p class="mt-2 text-sm text-slate-500">Track professional delivery agent earnings and payments.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Refund Management</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review refunds and customer reimbursement requests.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Commission Management</h4>
+                    <p class="mt-2 text-sm text-slate-500">Monitor platform commission calculations.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 p-4">
+                    <h4 class="font-bold text-slate-700">Financial Reports</h4>
+                    <p class="mt-2 text-sm text-slate-500">Review income, expenses and settlement reports.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</template>
             </main>
         </div>
     </div>
