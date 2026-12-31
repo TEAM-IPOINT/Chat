@@ -2,6 +2,11 @@
 <script setup>
 import { Head, router } from '@inertiajs/vue3';
 import { reactive } from 'vue';
+import AdminLayout from '@/layouts/AdminLayout.vue';
+
+defineOptions({
+    layout: AdminLayout,
+});
 
 const props = defineProps({
     orders: {
@@ -117,34 +122,7 @@ const viewOrder = (order) => {
 <template>
     <Head title="Orders Management | PAYONDELIVERY" />
 
-    <main class="min-h-screen bg-slate-100">
-
-        <!-- Top navigation -->
-        <header class="flex flex-wrap items-center justify-between gap-4 bg-[#071a38] px-6 py-5 text-white shadow-lg">
-            <div>
-                <h1 class="text-xl font-black">
-                    PAYON<span class="text-blue-400">DELIVERY</span>
-                </h1>
-                <p class="mt-1 text-xs text-blue-200">Administration Portal</p>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="/dashboard" class="text-sm text-blue-100 hover:text-white">
-                    Dashboard
-                </a>
-
-                <form method="POST" action="/logout">
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold hover:bg-red-600"
-                    >
-                        Sign Out
-                    </button>
-                </form>
-            </div>
-        </header>
-
-        <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl space-y-6">
 
             <!-- Page heading -->
             <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -438,7 +416,5 @@ const viewOrder = (order) => {
 
             </div>
 
-        </section>
-
-    </main>
+    </section>
 </template>
