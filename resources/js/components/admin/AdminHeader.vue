@@ -11,7 +11,7 @@ import {
     LogOut,
     UserRound,
     ChevronDown,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
 
 defineProps({
     collapsed: Boolean,

@@ -5,6 +5,7 @@ use App\Http\Controllers\Vendor\VendorRegistrationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\DeliveryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,6 +40,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
 Route::get('/admin/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])
     ->name('admin.orders.index');
+    Route::get('/admin/deliveries', [DeliveryController::class, 'index'])
+    ->name('admin.deliveries.index');
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
