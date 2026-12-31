@@ -1,388 +1,38 @@
-
 <script setup>
 import { Head, router } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import {
-    LayoutDashboard,
-    Users,
-    Store,
-    UserRound,
-    Package,
-    Tags,
-    ShoppingCart,
-    Truck,
-    Bike,
-    Wallet,
-    CreditCard,
-    RefreshCcw,
-    Megaphone,
-    ChartNoAxesCombined,
-    Bell,
-    FileText,
-    Settings,
-    ShieldCheck,
-    ChevronDown,
-    ChevronRight,
-    Search,
-    Menu,
-    PanelLeftClose,
-    PanelLeftOpen,
-    CalendarDays,
-    CircleHelp,
-    LogOut,
-    TrendingUp,
-    Clock,
-    Activity,
-    Eye,
-    Plus,
-    ArrowUpRight,
-} from 'lucide-vue-next';
+import { ref } from 'vue';
+import AdminLayout from '@/layouts/AdminLayout.vue';
 
-const sidebarCollapsed = ref(false);
-const mobileSidebarOpen = ref(false);
-const expandedMenus = ref(['Dashboard']);
+defineOptions({
+    layout: AdminLayout,
+});
+
 const activeMenu = ref('Executive Overview');
-const searchQuery = ref('');
-const showNotifications = ref(false);
-const showProfile = ref(false);
 const dateRange = ref('This Month');
 const notice = ref('');
 
-const logout = () => router.post('/logout');
-
-const menuGroups = [
-    {
-        title: 'Dashboard',
-        icon: '▦',
-        items: [
-            'Executive Overview',
-            'Sales & Revenue Summary',
-            'Order Performance',
-            'Delivery Performance',
-            'Financial Summary',
-        ],
-    },
-    {
-        title: 'User Management',
-        icon: '♙',
-        items: [
-            'All Users',
-            'Super Administrators',
-            'Platform Administrators',
-            'Customer Support Officers',
-            'Finance Officers',
-            'User Roles',
-            'Roles & Permissions',
-            'User Activity',
-            'Suspended Accounts',
-        ],
-    },
-    {
-        title: 'Vendors & Stores',
-        icon: '▣',
-        items: [
-            'All Vendors',
-            'Pending Verification',
-            'Verified Vendors',
-            'Rejected Applications',
-            'Suspended Vendors',
-            'Store Profiles',
-            'Store Categories',
-            'Vendor Documents',
-            'Vendor Performance',
-        ],
-    },
-    {
-        title: 'Customers',
-        icon: '♧',
-        items: [
-            'All Customers',
-            'New Registrations',
-            'Verified Customers',
-            'Unverified Customers',
-            'Suspended Customers',
-            'Customer Orders',
-            'Customer Reviews',
-            'Customer Activity',
-        ],
-    },
-    {
-        title: 'Products & Inventory',
-        icon: '◇',
-        items: [
-            'All Products',
-            'Add New Product',
-            'Pending Product Approval',
-            'Approved Products',
-            'Rejected Products',
-            'Out-of-Stock Products',
-            'Low Stock Products',
-            'Inventory Management',
-            'Product Reviews',
-            'Product Reports',
-        ],
-    },
-    {
-        title: 'Categories & Brands',
-        icon: '▤',
-        items: [
-            'Main Categories',
-            'Subcategories',
-            'Product Brands',
-            'Add Category',
-            'Add Subcategory',
-            'Add Brand',
-            'Category Management',
-        ],
-    },
-    {
-        title: 'Orders',
-        icon: '🛒',
-        badge: '24',
-        items: [
-            'All Orders',
-            'New Orders',
-            'Pending Confirmation',
-            'Confirmed Orders',
-            'Processing Orders',
-            'Ready for Pickup',
-            'Assigned Orders',
-            'In-Transit Orders',
-            'Delivered Orders',
-            'Cancelled Orders',
-            'Returned Orders',
-            'Order Disputes',
-        ],
-    },
-    {
-        title: 'Deliveries & Logistics',
-        icon: '▰',
-        items: [
-            'All Deliveries',
-            'Unassigned Deliveries',
-            'Assign Delivery',
-            'Active Deliveries',
-            'Pickup Management',
-            'Delivery Tracking',
-            'Delivery Zones',
-            'Delivery Pricing',
-            'Delivery Methods',
-            'Proof of Delivery',
-            'Failed Deliveries',
-            'Delivery Reports',
-        ],
-    },
-    {
-        title: 'Delivery Agents',
-        icon: '♙',
-        items: [
-            'All Delivery Agents',
-            'Agent Registration',
-            'Pending Verification',
-            'Verified Agents',
-            'Rejected Applications',
-            'Suspended Agents',
-            'Agent Availability',
-            'Agent Assignments',
-            'Agent Performance',
-            'Agent Earnings',
-            'Agent Documents',
-        ],
-    },
-    {
-        title: 'Payments & Transactions',
-        icon: '▣',
-        items: [
-            'All Transactions',
-            'Online Payments',
-            'Bank Transfers',
-            'Cash on Delivery Collections',
-            'POS on Delivery',
-            'Successful Payments',
-            'Failed Payments',
-            'Pending Payments',
-            'Payment Reconciliation',
-            'Payment Gateway Settings',
-            'Transaction Reports',
-        ],
-    },
-    {
-        title: 'Settlements & Payouts',
-        icon: '▤',
-        items: [
-            'All Settlements',
-            'Vendor Settlements',
-            'Delivery Agent Payouts',
-            'Pending Settlement Requests',
-            'Approved Settlements',
-            'Processed Payouts',
-            'Failed Payouts',
-            'Settlement History',
-            'Bank Account Verification',
-            'Settlement Reports',
-        ],
-    },
-    {
-        title: 'Disputes & Refunds',
-        icon: '⬡',
-        items: [
-            'All Disputes',
-            'New Disputes',
-            'Open Disputes',
-            'Under Investigation',
-            'Resolved Disputes',
-            'Escalated Disputes',
-            'Refund Requests',
-            'Pending Refunds',
-            'Approved Refunds',
-            'Refund History',
-        ],
-    },
-    {
-        title: 'Promotions & Coupons',
-        icon: '◇',
-        items: [
-            'All Promotions',
-            'Create Promotion',
-            'Active Campaigns',
-            'Scheduled Campaigns',
-            'Expired Campaigns',
-            'Coupon Management',
-            'Create Coupon',
-            'Discount Rules',
-            'Featured Products',
-            'Promotion Performance',
-        ],
-    },
-    {
-        title: 'Reports & Analytics',
-        icon: '▥',
-        items: [
-            'Executive Reports',
-            'Sales Reports',
-            'Revenue Reports',
-            'Order Reports',
-            'Customer Reports',
-            'Vendor Reports',
-            'Product Reports',
-            'Delivery Reports',
-            'Payment Reports',
-            'Settlement Reports',
-            'Commission Reports',
-            'Export Reports',
-        ],
-    },
-    {
-        title: 'Notifications',
-        icon: '♧',
-        badge: '8',
-        items: [
-            'Notification Centre',
-            'Send Notifications',
-            'Broadcast Messages',
-            'Email Notifications',
-            'SMS Notifications',
-            'Push Notifications',
-            'Notification Templates',
-            'Notification History',
-        ],
-    },
-    {
-        title: 'Content Management',
-        icon: '▣',
-        items: [
-            'Homepage Banners',
-            'Homepage Sections',
-            'Featured Stores',
-            'Featured Products',
-            'Static Pages',
-            'About Us',
-            'FAQs',
-            'Terms & Conditions',
-            'Privacy Policy',
-            'Contact Information',
-        ],
-    },
-    {
-        title: 'System Settings',
-        icon: '⚙',
-        items: [
-            'General Settings',
-            'Platform Information',
-            'Currency Settings',
-            'Payment Settings',
-            'Delivery Settings',
-            'Commission Settings',
-            'Tax & Charges',
-            'Email Configuration',
-            'SMS Configuration',
-            'API Integrations',
-            'Security Settings',
-            'Login & Authentication',
-            'Backup & Maintenance',
-        ],
-    },
-    {
-        title: 'Audit Logs',
-        icon: '▤',
-        items: [
-            'Administrator Activities',
-            'User Activities',
-            'Login History',
-            'Failed Login Attempts',
-            'Financial Activities',
-            'Payment Audit Trail',
-            'Settlement Audit Trail',
-            'System Events',
-        ],
-    },
+const dashboardViews = [
+    'Executive Overview',
+    'Sales & Revenue Summary',
+    'Order Performance',
+    'Delivery Performance',
+    'Financial Summary',
 ];
 
-const filteredMenus = computed(() => {
-    const query = searchQuery.value.trim().toLowerCase();
-
-    if (!query) return menuGroups;
-
-    return menuGroups
-        .map(group => ({
-            ...group,
-            items: group.items.filter(item =>
-                item.toLowerCase().includes(query)
-            ),
-        }))
-        .filter(group =>
-            group.title.toLowerCase().includes(query) ||
-            group.items.length > 0
-        );
-});
-
-const toggleMenu = (title) => {
-    if (expandedMenus.value.includes(title)) {
-        expandedMenus.value = expandedMenus.value.filter(
-            item => item !== title
-        );
-    } else {
-        expandedMenus.value.push(title);
-    }
-};
-
-
-
 const selectMenu = (item) => {
-    activeMenu.value = item;
-    notice.value = '';
-
-    mobileSidebarOpen.value = false;
-    showNotifications.value = false;
-    showProfile.value = false;
-
     if (item === 'All Orders') {
         router.visit('/admin/orders');
         return;
     }
+
+    if (dashboardViews.includes(item)) {
+        activeMenu.value = item;
+        notice.value = '';
+        return;
+    }
+
+    notice.value = `${item} is not yet connected to an administrative page.`;
 };
-
-
 
 const quickAction = (action) => {
     notice.value = `${action} selected. The corresponding administrative workflow will be implemented next.`;
@@ -472,237 +122,40 @@ const activities = [
 </script>
 
 <template>
-    <Head title="Super Administrator Dashboard | PAYONDELIVERY" />
+    <Head title="PAYONDELIVERY Administration Dashboard" />
 
-    <div class="min-h-screen bg-[#f3f5f9] text-slate-800">
+    <div class="min-h-screen text-slate-800">
+        <main class="space-y-4">
 
-        <!-- Mobile backdrop -->
-        <div
-            v-if="mobileSidebarOpen"
-            class="fixed inset-0 z-40 bg-slate-950/60 lg:hidden"
-            @click="mobileSidebarOpen = false"
-        ></div>
-
-        <!-- SIDEBAR -->
-        <aside
-            class="fixed inset-y-0 left-0 z-50 flex flex-col bg-[#071b3b] text-white transition-all duration-300"
-            :class="[
-                sidebarCollapsed ? 'w-[82px]' : 'w-[260px]',
-                mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-            ]"
-        >
-
-            <!-- Logo -->
-            <div class="flex h-[58px] shrink-0 items-center border-b border-white/10 px-5">
-                <div class="flex h-full items-center gap-3 overflow-hidden">
-                    <div class="text-3xl text-cyan-300">🛒</div>
-                    <div v-if="!sidebarCollapsed" class="whitespace-nowrap">
-                        <h1 class="text-[19px] font-black tracking-tight">
-                            PAYON<span class="text-yellow-400">DELIVERY</span>
-                        </h1>
-                        <p class="text-[9px] tracking-wider text-blue-200">
-                            E-COMMERCE • LOGISTICS
-                        </p>
-                    </div>
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-800">Platform Overview</h2>
+                    <p class="mt-1 text-xs text-slate-500">Review key marketplace and operational performance.</p>
                 </div>
-            </div>
-
-            <!-- Administrator profile -->
-            <div class="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 py-4">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-blue-400 bg-blue-600 text-lg font-bold">
-                    A
-                </div>
-
-                <div v-if="!sidebarCollapsed" class="min-w-0">
-                    <p class="truncate text-sm font-bold">Super Administrator</p>
-                    <p class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-300">
-                        <span class="h-2 w-2 rounded-full bg-green-400"></span>
-                        Online
-                    </p>
-                </div>
-            </div>
-
-            <!-- Menu search -->
-            <div v-if="!sidebarCollapsed" class="px-3 py-3">
-                <div class="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2">
-                    <span class="text-slate-400">⌕</span>
-                    <input
-                        v-model="searchQuery"
-                        placeholder="Find menu..."
-                        class="w-full min-w-0 bg-transparent text-xs text-white outline-none placeholder:text-slate-400"
-                    />
-                </div>
-            </div>
-
-            <!-- Navigation -->
-            <nav class="flex-1 space-y-1 overflow-y-auto px-2 pb-4">
-
-                <div v-for="group in filteredMenus" :key="group.title">
-
+                <div class="flex flex-wrap gap-2">
                     <button
-                        @click="sidebarCollapsed ? selectMenu(group.items[0]) : toggleMenu(group.title)"
-                        :title="sidebarCollapsed ? group.title : ''"
-                        class="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition"
-                        :class="activeMenu === group.title || group.items.includes(activeMenu)
-                            ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/20'
-                            : 'text-slate-200 hover:bg-white/10 hover:text-white'"
+                        v-for="view in dashboardViews"
+                        :key="view"
+                        type="button"
+                        @click="selectMenu(view)"
+                        class="rounded-lg border px-3 py-2 text-xs font-semibold transition"
+                        :class="activeMenu === view
+                            ? 'border-blue-600 bg-blue-600 text-white'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'"
                     >
-                        <span class="flex w-6 shrink-0 justify-center text-xl">
-                            {{ group.icon }}
-                        </span>
-
-                        <span v-if="!sidebarCollapsed" class="min-w-0 flex-1 truncate text-[12px] font-semibold">
-                            {{ group.title }}
-                        </span>
-
-                        <span
-                            v-if="!sidebarCollapsed && group.badge"
-                            class="rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold"
-                        >
-                            {{ group.badge }}
-                        </span>
-
-                        <span
-                            v-if="!sidebarCollapsed"
-                            class="text-xs transition-transform"
-                            :class="expandedMenus.includes(group.title) ? 'rotate-90' : ''"
-                        >
-                            ›
-                        </span>
+                        {{ view }}
                     </button>
-
-                    <div
-                        v-if="!sidebarCollapsed && expandedMenus.includes(group.title)"
-                        class="ml-6 mt-1 space-y-0.5 border-l border-blue-400/30 pl-3"
-                    >
-                        <button
-                            v-for="item in group.items"
-                            :key="item"
-                            @click="selectMenu(item)"
-                            class="flex w-full items-center rounded-md px-3 py-2 text-left text-[11px] transition"
-                            :class="activeMenu === item
-                                ? 'bg-blue-500/20 font-bold text-blue-300'
-                                : 'text-slate-400 hover:bg-white/5 hover:text-white'"
-                        >
-                            <span class="mr-2 text-[9px]">•</span>
-                            {{ item }}
-                        </button>
-                    </div>
-
                 </div>
-
-            </nav>
-
-            <!-- Collapse -->
-            <div class="shrink-0 border-t border-white/10 p-3">
-                <button
-                    @click="sidebarCollapsed = !sidebarCollapsed"
-                    class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs text-slate-300 hover:bg-white/10"
-                >
-                    <span class="text-xl">{{ sidebarCollapsed ? '→' : '←' }}</span>
-                    <span v-if="!sidebarCollapsed">Collapse Menu</span>
-                </button>
             </div>
 
-        </aside>
+            <div
+                v-if="notice"
+                class="mb-4 flex items-center justify-between rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-xs text-blue-800"
+            >
+                <span>{{ notice }}</span>
+                <button type="button" @click="notice = ''" class="font-bold">×</button>
+            </div>
 
-        <!-- MAIN AREA -->
-        <div
-            class="min-h-screen transition-all duration-300"
-            :class="sidebarCollapsed ? 'lg:ml-[82px]' : 'lg:ml-[260px]'"
-        >
-
-            <!-- TOP NAVIGATION -->
-            <header class="sticky top-0 z-30 flex h-[58px] items-center justify-between border-b border-slate-200 bg-white px-4 shadow-sm sm:px-6">
-
-                <div class="flex min-w-0 items-center gap-4">
-                    <button
-                        @click="mobileSidebarOpen = !mobileSidebarOpen"
-                        class="text-2xl text-slate-700 lg:hidden"
-                    >
-                        ☰
-                    </button>
-
-                    <button
-                        @click="sidebarCollapsed = !sidebarCollapsed"
-                        class="hidden text-2xl text-slate-700 lg:block"
-                        title="Toggle sidebar"
-                    >
-                        ☰
-                    </button>
-
-                    <div class="relative hidden w-64 md:block xl:w-[380px]">
-                        <span class="absolute left-3 top-2 text-lg text-slate-400">⌕</span>
-                        <input
-                            placeholder="Search users, orders, products, tracking..."
-                            class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-10 pr-3 text-xs outline-none focus:border-blue-400 focus:bg-white"
-                        />
-                    </div>
-                </div>
-
-                <div class="flex shrink-0 items-center gap-3 sm:gap-6">
-
-                    <!-- Notifications -->
-                    <div class="relative">
-                        <button
-                            @click="showNotifications = !showNotifications; showProfile = false"
-                            class="relative text-2xl text-slate-600 hover:text-blue-600"
-                        >
-                            ♧
-                            <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white">
-                                8
-                            </span>
-                        </button>
-
-                        <div
-                            v-if="showNotifications"
-                            class="absolute right-0 top-12 z-50 w-72 rounded-xl border border-slate-200 bg-white p-4 shadow-xl"
-                        >
-                            <h3 class="font-bold">Notifications</h3>
-                            <p class="mt-3 text-xs text-slate-500">You have 8 unread notifications.</p>
-                            <button @click="selectMenu('Notification Centre')" class="mt-3 text-xs font-bold text-blue-600">
-                                Open Notification Centre →
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Profile -->
-                    <div class="relative">
-                        <button
-                            @click="showProfile = !showProfile; showNotifications = false"
-                            class="flex items-center gap-2 text-left"
-                        >
-                            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#071b3b] font-bold text-white">
-                                A
-                            </div>
-                            <div class="hidden sm:block">
-                                <p class="text-xs font-bold">Admin</p>
-                                <p class="text-[10px] text-slate-500">Super Administrator</p>
-                            </div>
-                            <span class="text-slate-500">⌄</span>
-                        </button>
-
-                        <div
-                            v-if="showProfile"
-                            class="absolute right-0 top-12 z-50 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                        >
-                            <button @click="selectMenu('My Profile')" class="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-slate-100">
-                                My Profile
-                            </button>
-                            <button @click="selectMenu('Security Settings')" class="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-slate-100">
-                                Account Security
-                            </button>
-                            <button @click="logout" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-bold text-red-600 hover:bg-red-50">
-                                Sign Out
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </header>
-
-            <!-- DASHBOARD CONTENT -->
-            <main class="space-y-4 p-4 sm:p-5">
             
             <template v-if="activeMenu === 'Executive Overview'">
 
@@ -1128,11 +581,7 @@ const activities = [
                     </div>
 
                 </section>
-
-                <footer class="pb-4 pt-2 text-center text-[10px] text-slate-400">
-                    PAYONDELIVERY Administration Platform · All rights reserved.
-                </footer>
-            </template>
+</template>
             <template v-else-if="activeMenu === 'Sales & Revenue Summary'">
     <section class="space-y-6">
 
@@ -1768,8 +1217,7 @@ const activities = [
 
     </section>
 </template>
-            </main>
-        </div>
+                    </main>
     </div>
 </template>
 
@@ -1794,18 +1242,6 @@ const activities = [
     letter-spacing: -0.35px;
     color: #17243a;
 }
-
-/* Sidebar parent menus */
-:deep(aside nav button),
-:deep(nav button) {
-    font-weight: 700 !important;
-}
-
-/* Sidebar submenu labels */
-:deep(nav button span) {
-    font-weight: 700 !important;
-}
-
 /* KPI numbers */
 :deep(main .text-2xl),
 :deep(main .text-3xl),
@@ -1840,10 +1276,4 @@ const activities = [
     border-color: #dce2eb;
     box-shadow: 0 2px 5px rgba(15, 23, 42, 0.045);
 }
-
-/* Active menu */
-:deep(nav button.bg-blue-600) {
-    font-weight: 900 !important;
-}
-
 </style>
