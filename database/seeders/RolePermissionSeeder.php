@@ -60,6 +60,53 @@ class RolePermissionSeeder extends Seeder
             'reports.export',
             'settings.manage',
             'audit.view',
+                        // Dashboard
+            'dashboard.view',
+
+            // Stores
+            'stores.view',
+            'stores.manage',
+
+            // Inventory
+            'inventory.manage',
+
+            // Categories and Brands
+            'categories.manage',
+            'brands.manage',
+
+            // Disputes
+            'disputes.create',
+            'disputes.assign',
+            'disputes.manage',
+
+            // Refunds
+            'refunds.view',
+            'refunds.approve',
+
+            // Promotions
+            'promotions.view',
+            'promotions.create',
+            'promotions.update',
+            'promotions.delete',
+            'promotions.manage',
+
+            // Notifications
+            'notifications.view',
+            'notifications.send',
+            'notifications.manage',
+
+            // Content Management
+            'content.view',
+            'content.create',
+            'content.update',
+            'content.delete',
+            'content.manage',
+
+            // Settings
+            'settings.view',
+
+            // Audit Logs
+            'audit.export',
         ];
 
         foreach ($permissions as $permission) {

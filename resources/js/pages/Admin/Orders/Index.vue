@@ -2,6 +2,12 @@
 <script setup>
 import { Head, router } from '@inertiajs/vue3';
 import { reactive } from 'vue';
+import AdminLayout from '@/layouts/AdminLayout.vue';
+
+defineOptions({
+    layout: AdminLayout,
+});
+
 
 const props = defineProps({
     orders: {
@@ -16,7 +22,37 @@ const props = defineProps({
         type: Object,
         required: true,
     },
+    tabs: {
+        type: Object,
+        required: true,
+    },
+    tabCounts: {
+        type: Object,
+        required: true,
+    },
+    activeTab: {
+        type: String,
+        default: 'all',
+    },
 });
+
+const tabItems = Object.entries(props.tabs).map(([key, label]) => ({
+    key,
+    label,
+    count: props.tabCounts[key] ?? 0,
+}));
+
+const selectTab = (tabKey) => {
+    router.get('/admin/orders', {
+        ...searchForm,
+        tab: tabKey,
+    }, {
+        preserveState: true,
+        preserveScroll: true,
+        replace: true,
+    });
+};
+
 
 const searchForm = reactive({
     search: props.filters.search || '',
@@ -26,7 +62,10 @@ const searchForm = reactive({
 });
 
 const applyFilters = () => {
-    router.get('/admin/orders', searchForm, {
+    router.get('/admin/orders', {
+        ...searchForm,
+        tab: props.activeTab,
+    }, {
         preserveState: true,
         preserveScroll: true,
         replace: true,
@@ -117,34 +156,7 @@ const viewOrder = (order) => {
 <template>
     <Head title="Orders Management | PAYONDELIVERY" />
 
-    <main class="min-h-screen bg-slate-100">
-
-        <!-- Top navigation -->
-        <header class="flex flex-wrap items-center justify-between gap-4 bg-[#071a38] px-6 py-5 text-white shadow-lg">
-            <div>
-                <h1 class="text-xl font-black">
-                    PAYON<span class="text-blue-400">DELIVERY</span>
-                </h1>
-                <p class="mt-1 text-xs text-blue-200">Administration Portal</p>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="/dashboard" class="text-sm text-blue-100 hover:text-white">
-                    Dashboard
-                </a>
-
-                <form method="POST" action="/logout">
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold hover:bg-red-600"
-                    >
-                        Sign Out
-                    </button>
-                </form>
-            </div>
-        </header>
-
-        <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl space-y-6">
 
             <!-- Page heading -->
             <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -169,6 +181,38 @@ const viewOrder = (order) => {
                     </p>
                 </div>
             </div>
+
+
+<!-- Orders horizontal navigation -->
+<div class="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm">
+    <div class="overflow-x-auto">
+        <div class="flex min-w-max items-center gap-2">
+
+            <button
+                v-for="tab in tabItems"
+                :key="tab.key"
+                type="button"
+                @click="selectTab(tab.key)"
+                class="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition"
+                :class="props.activeTab === tab.key
+                    ? 'bg-[#071a38] text-white shadow-sm'
+                    : 'bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-blue-700'"
+            >
+                <span>{{ tab.label }}</span>
+
+                <span
+                    class="rounded-full px-2 py-0.5 text-xs"
+                    :class="props.activeTab === tab.key
+                        ? 'bg-white/15 text-white'
+                        : 'bg-slate-200 text-slate-600'"
+                >
+                    {{ tab.count }}
+                </span>
+            </button>
+
+        </div>
+    </div>
+</div>
 
             <!-- Statistics -->
             <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -313,7 +357,9 @@ const viewOrder = (order) => {
 
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5">
                     <div>
-                        <h3 class="font-bold text-slate-900">All Orders</h3>
+                        <h3 class="font-bold text-slate-900">
+    {{ props.tabs[props.activeTab] }}
+</h3>
                         <p class="mt-1 text-xs text-slate-500">
                             Showing {{ orders.data.length }} of {{ orders.total }} orders
                         </p>
@@ -438,7 +484,5 @@ const viewOrder = (order) => {
 
             </div>
 
-        </section>
-
-    </main>
+    </section>
 </template>
