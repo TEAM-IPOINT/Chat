@@ -1,3 +1,4 @@
+
 <script setup>
 import { computed } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
@@ -18,8 +19,9 @@ import {
     Bell,
     Settings,
     FileText,
-    ChevronDown,
 } from 'lucide-vue-next';
+
+import { adminNavigation } from '@/config/admin-navigation.js';
 
 defineProps({
     collapsed: {
@@ -30,136 +32,34 @@ defineProps({
 
 const page = usePage();
 
-const navigation = [
-    {
-        title: 'Dashboard',
-        icon: LayoutDashboard,
-        items: [
-            { label: 'Executive Overview', href: '/dashboard', permission: 'dashboard.view' },
-        ],
-    },
-    {
-        title: 'User Management',
-        icon: Users,
-        items: [
-            { label: 'All Users', href: '/admin/users', permission: 'users.view' },
-            { label: 'User Roles', href: '/admin/roles', permission: 'roles.view' },
-            { label: 'Roles & Permissions', href: '/admin/permissions', permission: 'roles.manage' },
-            { label: 'User Activity', href: '/admin/user-activity', permission: 'audit.view' },
-        ],
-    },
-    {
-        title: 'Vendors & Stores',
-        icon: Store,
-        items: [
-            { label: 'All Vendors', href: '/admin/vendors', permission: 'vendors.view' },
-            { label: 'Store Profiles', href: '/admin/stores', permission: 'stores.view' },
-            { label: 'Vendor Documents', href: '/admin/vendor-documents', permission: 'vendors.view' },
-        ],
-    },
-    {
-        title: 'Customers',
-        icon: UserRound,
-        items: [
-            { label: 'All Customers', href: '/admin/customers', permission: 'users.view' },
-        ],
-    },
-    {
-        title: 'Products & Inventory',
-        icon: Package,
-        items: [
-            { label: 'All Products', href: '/admin/products', permission: 'products.view' },
-            { label: 'Inventory Management', href: '/admin/inventory', permission: 'inventory.manage' },
-        ],
-    },
-    {
-        title: 'Categories & Brands',
-        icon: Tags,
-        items: [
-            { label: 'Main Categories', href: '/admin/categories', permission: 'categories.manage' },
-            { label: 'Product Brands', href: '/admin/brands', permission: 'brands.manage' },
-        ],
-    },
-    {
-        title: 'Orders',
-        icon: ShoppingCart,
-        items: [
-            { label: 'All Orders', href: '/admin/orders', permission: 'orders.view' },
-        ],
-    },
-    {
-        title: 'Deliveries & Logistics',
-        icon: Truck,
-        items: [
-            { label: 'All Deliveries', href: '/admin/deliveries', permission: 'deliveries.view' },
-        ],
-    },
-    {
-        title: 'Delivery Agents',
-        icon: Bike,
-        items: [
-            { label: 'All Delivery Agents', href: '/admin/delivery-agents', permission: 'deliveries.view' },
-        ],
-    },
-    {
-        title: 'Payments & Transactions',
-        icon: CreditCard,
-        items: [
-            { label: 'Payments', href: '/admin/payments', permission: 'payments.view' },
-        ],
-    },
-    {
-        title: 'Settlements & Payouts',
-        icon: Wallet,
-        items: [
-            { label: 'Settlements', href: '/admin/settlements', permission: 'settlements.view' },
-        ],
-    },
-    {
-        title: 'Disputes & Refunds',
-        icon: ShieldCheck,
-        items: [
-            { label: 'Disputes', href: '/admin/disputes', permission: 'disputes.view' },
-        ],
-    },
-    {
-        title: 'Reports & Analytics',
-        icon: ChartNoAxesCombined,
-        items: [
-            { label: 'Reports', href: '/admin/reports', permission: 'reports.view' },
-        ],
-    },
-    {
-        title: 'Notifications',
-        icon: Bell,
-        items: [
-            { label: 'Notification Centre', href: '/admin/notifications', permission: 'support.view' },
-        ],
-    },
-    {
-        title: 'System Settings',
-        icon: Settings,
-        items: [
-            { label: 'Platform Settings', href: '/admin/settings', permission: 'settings.manage' },
-        ],
-    },
-    {
-        title: 'Audit Logs',
-        icon: FileText,
-        items: [
-            { label: 'Audit Logs', href: '/admin/audit-logs', permission: 'audit.view' },
-        ],
-    },
-];
+const iconMap = {
+    LayoutDashboard,
+    Users,
+    Store,
+    UserRound,
+    Package,
+    Tags,
+    ShoppingCart,
+    Truck,
+    Bike,
+    CreditCard,
+    Wallet,
+    ShieldCheck,
+    ChartNoAxesCombined,
+    Bell,
+    Settings,
+    FileText,
+};
 
 const permissions = computed(
     () => page.props.auth?.user?.permissions ?? []
 );
 
 const filteredNavigation = computed(() =>
-    navigation
+    adminNavigation
         .map(group => ({
             ...group,
+            iconComponent: iconMap[group.icon],
             items: group.items.filter(item =>
                 permissions.value.includes(item.permission)
             ),
@@ -214,7 +114,7 @@ const isActive = (href) => {
                         : 'text-slate-300 hover:bg-white/10 hover:text-white'"
                 >
                     <component
-                        :is="group.icon"
+                        :is="group.iconComponent"
                         class="h-4 w-4 shrink-0"
                     />
 

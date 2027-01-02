@@ -4,11 +4,7 @@ export const adminNavigation = [
         title: 'Dashboard',
         icon: 'LayoutDashboard',
         items: [
-            {
-                label: 'Executive Overview',
-                href: '/dashboard',
-                permission: 'dashboard.view',
-            },
+            { label: 'Executive Overview', href: '/dashboard', permission: 'dashboard.view' },
         ],
     },
     {
@@ -27,12 +23,8 @@ export const adminNavigation = [
         icon: 'Store',
         items: [
             { label: 'All Vendors', href: '/admin/vendors', permission: 'vendors.view' },
-            { label: 'Pending Verification', href: '/admin/vendors/pending', permission: 'vendors.view' },
-            { label: 'Verified Vendors', href: '/admin/vendors/verified', permission: 'vendors.view' },
-            { label: 'Rejected Applications', href: '/admin/vendors/rejected', permission: 'vendors.view' },
-            { label: 'Suspended Vendors', href: '/admin/vendors/suspended', permission: 'vendors.view' },
             { label: 'Store Profiles', href: '/admin/stores', permission: 'stores.view' },
-            { label: 'Vendor Documents', href: '/admin/vendor-documents', permission: 'vendors.view' },
+            { label: 'Vendor Documents', href: '/admin/vendor-documents', permission: 'vendor_documents.view' },
         ],
     },
     {
@@ -51,7 +43,6 @@ export const adminNavigation = [
             { label: 'Add New Product', href: '/admin/products/create', permission: 'products.create' },
             { label: 'Pending Product Approval', href: '/admin/products/pending', permission: 'products.approve' },
             { label: 'Inventory Management', href: '/admin/inventory', permission: 'inventory.manage' },
-            { label: 'Low Stock Products', href: '/admin/inventory/low-stock', permission: 'inventory.manage' },
         ],
     },
     {
@@ -102,8 +93,23 @@ export const adminNavigation = [
         title: 'Disputes & Refunds',
         icon: 'ShieldCheck',
         items: [
-            { label: 'Disputes', href: '/admin/disputes', permission: 'disputes.view' },
-            { label: 'Refunds', href: '/admin/refunds', permission: 'refunds.process' },
+            { label: 'Disputes', href: '/admin/disputes', permission: 'disputes.manage' },
+            { label: 'Refunds', href: '/admin/refunds', permission: 'refunds.view' },
+        ],
+    },
+    {
+        title: 'Promotions',
+        icon: 'Megaphone',
+        items: [
+            { label: 'All Promotions', href: '/admin/promotions', permission: 'promotions.view' },
+            { label: 'Create Promotion', href: '/admin/promotions/create', permission: 'promotions.create' },
+        ],
+    },
+    {
+        title: 'Content Management',
+        icon: 'FileEdit',
+        items: [
+            { label: 'All Content', href: '/admin/content', permission: 'content.view' },
         ],
     },
     {
@@ -117,14 +123,14 @@ export const adminNavigation = [
         title: 'Notifications',
         icon: 'Bell',
         items: [
-            { label: 'Notification Centre', href: '/admin/notifications', permission: 'support.view' },
+            { label: 'Notification Centre', href: '/admin/notifications', permission: 'notifications.view' },
         ],
     },
     {
         title: 'System Settings',
         icon: 'Settings',
         items: [
-            { label: 'Platform Settings', href: '/admin/settings', permission: 'settings.manage' },
+            { label: 'Platform Settings', href: '/admin/settings', permission: 'settings.view' },
         ],
     },
     {
